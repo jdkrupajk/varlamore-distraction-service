@@ -1,0 +1,15 @@
+name = "varlamore-distraction"
+main = "src/index.js"
+compatibility_date = "2026-08-15"
+
+# Binding the plugin never sees - it only talks to the Worker's public URL.
+[[durable_objects.bindings]]
+name = "BOARD"
+class_name = "DistractionBoard"
+
+# The free plan only allows SQLite-backed Durable Object classes, so the class is declared that way.
+# We never write to that storage - all state is in memory and expires in two minutes - which is what
+# keeps storage usage, and therefore cost, at zero.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DistractionBoard"]
